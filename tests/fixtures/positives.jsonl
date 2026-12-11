@@ -1,0 +1,4 @@
+{"_name": "encoded-ps", "_expect": "7b1a4c20-0001-4a10-9f00-powershell01", "Image": "C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe", "CommandLine": "powershell.exe -enc SQBFAFgA"}
+{"_name": "pwsh-encodedcommand", "_expect": "7b1a4c20-0001-4a10-9f00-powershell01", "Image": "C:\\Program Files\\PowerShell\\7\\pwsh.exe", "CommandLine": "pwsh.exe -EncodedCommand ZQBjAGgAbwA="}
+{"_name": "lsass-dump", "_expect": "7b1a4c20-0002-4a10-9f00-lsass0002", "TargetImage": "C:\\Windows\\System32\\lsass.exe", "GrantedAccess": "0x1410", "SourceImage": "C:\\Temp\\rundll32.exe"}
+{"_name": "runkey-persist", "_expect": "7b1a4c20-0003-4a10-9f00-runkey0003", "TargetObject": "HKU\\S-1-5-21\\Software\\Microsoft\\Windows\\CurrentVersion\\Run\\Updater", "Details": "C:\\Temp\\evil.exe"}

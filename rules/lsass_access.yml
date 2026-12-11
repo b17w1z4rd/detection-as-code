@@ -1,0 +1,27 @@
+title: LSASS Memory Access by Unusual Process
+id: 7b1a4c20-0002-4a10-9f00-lsass0002
+status: experimental
+description: Detects a process opening a handle to lsass.exe with access
+  rights consistent with credential dumping, excluding known-good tooling.
+references:
+  - https://attack.mitre.org/techniques/T1003/001/
+author: Shashank Patil
+level: critical
+logsource:
+  product: windows
+  category: process_access
+detection:
+  selection:
+    TargetImage|endswith: '\lsass.exe'
+    GrantedAccess|contains:
+      - '0x1010'
+      - '0x1410'
+      - '0x1438'
+  filter_known_good:
+    SourceImage|endswith:
+      - '\MsMpEng.exe'
+      - '\wininit.exe'
+  condition: selection and not filter_known_good
+tags:
+  - attack.credential-access
+  - attack.t1003.001

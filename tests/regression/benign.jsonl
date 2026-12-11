@@ -1,0 +1,5 @@
+{"_name": "normal-ps", "Image": "C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe", "CommandLine": "powershell.exe -ExecutionPolicy Bypass -File C:\\scripts\\backup.ps1"}
+{"_name": "defender-lsass", "TargetImage": "C:\\Windows\\System32\\lsass.exe", "GrantedAccess": "0x1410", "SourceImage": "C:\\ProgramData\\Microsoft\\Windows Defender\\Platform\\MsMpEng.exe"}
+{"_name": "wininit-lsass", "TargetImage": "C:\\Windows\\System32\\lsass.exe", "GrantedAccess": "0x1438", "SourceImage": "C:\\Windows\\System32\\wininit.exe"}
+{"_name": "benign-regwrite", "TargetObject": "HKLM\\Software\\Microsoft\\Windows\\CurrentVersion\\Uninstall\\App", "Details": "1"}
+{"_name": "notepad", "Image": "C:\\Windows\\System32\\notepad.exe", "CommandLine": "notepad.exe C:\\Users\\sp\\notes.txt"}

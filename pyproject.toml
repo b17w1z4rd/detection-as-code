@@ -1,0 +1,26 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "detection-as-code"
+version = "0.1.0"
+description = "Sigma rules under test: validate rules and replay recorded telemetry in CI, with false-positive regression tests."
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [{ name = "Shashank Patil" }]
+keywords = ["sigma", "detection-engineering", "detection-as-code", "ci", "blue-team"]
+dependencies = ["pyyaml>=6.0"]
+
+[project.optional-dependencies]
+dev = ["pytest>=7.4"]
+
+[project.scripts]
+dac = "dac.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["dac*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

@@ -1,0 +1,26 @@
+title: Encoded PowerShell Command
+id: 7b1a4c20-0001-4a10-9f00-powershell01
+status: experimental
+description: Detects PowerShell launched with an encoded command, a common
+  obfuscation technique for download cradles and in-memory execution.
+references:
+  - https://attack.mitre.org/techniques/T1059/001/
+author: Shashank Patil
+level: high
+logsource:
+  product: windows
+  category: process_creation
+detection:
+  selection_img:
+    Image|endswith:
+      - '\powershell.exe'
+      - '\pwsh.exe'
+  selection_flag:
+    CommandLine|contains:
+      - ' -enc '
+      - ' -EncodedCommand '
+      - ' -e '
+  condition: selection_img and selection_flag
+tags:
+  - attack.execution
+  - attack.t1059.001

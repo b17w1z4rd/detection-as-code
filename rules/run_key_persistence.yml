@@ -1,0 +1,21 @@
+title: Registry Run Key Persistence
+id: 7b1a4c20-0003-4a10-9f00-runkey0003
+status: experimental
+description: Detects creation or modification of a user/machine Run key, a
+  classic autostart persistence location.
+references:
+  - https://attack.mitre.org/techniques/T1547/001/
+author: Shashank Patil
+level: medium
+logsource:
+  product: windows
+  category: registry_set
+detection:
+  selection:
+    TargetObject|contains:
+      - '\Software\Microsoft\Windows\CurrentVersion\Run'
+      - '\Software\Microsoft\Windows\CurrentVersion\RunOnce'
+  condition: selection
+tags:
+  - attack.persistence
+  - attack.t1547.001
